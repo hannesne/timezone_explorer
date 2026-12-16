@@ -1,0 +1,26 @@
+{
+  "name": "timezone-explorer",
+  "version": "1.0.0",
+  "description": "Five-zone live timezone clock (UTC, Pacific/Auckland, America/New_York, Asia/Kolkata, Asia/Kathmandu) with continuous live update using the actual clock, React/Vite/TypeScript, accessible, minimal layout. No picker, settings, persistence, API or extra features.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest",
+    "build": "vite build",
+    "test:e2e": "playwright test --config tests/playwright.config.ts"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.1",
+    "typescript": "7.0.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.0.0",
+    "vitest": "5.0.2",
+    "@playwright/test": "1.63.0"
+  }
+}

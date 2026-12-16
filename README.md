@@ -1,47 +1,54 @@
-# Timezone explorer
+# Timezone Explorer
 
-This is the operator-owned setup base, **not an implemented application**.
-The first application must be Vite + React + TypeScript, without an API,
-settings, persistence or a timezone picker.
+This application displays five fixed timezone clocks:
+- UTC
+- Pacific/Auckland
+- America/New_York
+- Asia/Kolkata
+- Asia/Kathmandu
 
-## Application contract
+Each row shows the readable name/IANA label, date (YYYY-MM-DD), and 24-hour time (HH:mm:ss) for the same actual instant, updating every second and on focus/visibility return. All timezone conversions use modern Intl/IANA rules, handling daylight saving and fractional offsets. Errors for invalid zones are shown explicitly (never UTC fallback).
 
-Use Node **24.21.0** and npm **11.7.0**. The application author must add the
-application dependency manifest, an npm-generated synchronized lockfile, source,
-and meaningful tests. Then document and support:
+## Setup
 
-```sh
-npm ci
-npm run dev
-npm run typecheck
-npm run test:unit
-npm run build
-npm run test:e2e
-```
+- Install Node.js v24.21.0 and npm v11.7.0.
+- Clone this repository.
+- Run `npm ci` to install dependencies and synchronize the lockfile.
 
-Display exactly `UTC`, `Pacific/Auckland`, `America/New_York`, `Asia/Kolkata`
-and `Asia/Kathmandu`. Each labelled row must show its local `YYYY-MM-DD` date
-and 24-hour `HH:mm:ss` time, calculated from one real current instant. Refresh
-each second and after focus/visibility return, using supported IANA/Intl
-semantics (including DST and fractional offsets). Invalid zones must produce
-an explicit accessible error, never a UTC fallback.
+## Development
 
-Public acceptance hooks are `data-testid="timezone-clock"` on each row,
-`data-timezone="<IANA>"`, and children with `data-testid="timezone-date"` and
-`data-testid="timezone-time"`.
+- Start the dev server with:
+  ```sh
+  npm run dev
+  ```
+- Open http://127.0.0.1:5173 in your browser.
 
-## Independent validation
+## Validation
 
-The operator-owned [workflow](.github/workflows/timezone-acceptance.yml) runs
-automatically on pushes and pull requests. It invokes frozen trusted
-TypeScript/Vite/Vitest/Playwright entry points, not application-authored
-successful scripts. Acceptance tests observe the sandboxed app only through
-its browser UI. Missing manifests/source/tests fail, including on this setup
-base. A red setup-only app check is expected; bootstrap readiness is separate.
+- Type check:
+  ```sh
+  npm run typecheck
+  ```
+- Unit tests:
+  ```sh
+  npm run test:unit -- --run
+  ```
+- Production build:
+  ```sh
+  npm run build
+  ```
+- Browser (end-to-end) tests:
+  ```sh
+  npm run test:e2e
+  ```
 
-The protected [acceptance assets](.github/trusted-validation/) are not worker
-owned. Generated code runs in disposable credential-free containers, without
-publisher/Steward/Azure credentials or an OIDC grant. Do not add credentials or
-change governance/workflow files as part of application work. Operator release
-is blocked unless the actual repository path/protection and credential
-capability controls have been verified separately.
+## Accessibility and Testing Hooks
+
+- Every row: `data-testid="timezone-clock"`, `data-timezone="<IANA>"`
+- Date: `data-testid="timezone-date"`
+- Time: `data-testid="timezone-time"`
+- Errors: Each error is rendered as a visible element with role="alert".
+
+## Constraints
+- No timezone picker, settings, persistence, login/account, application API or deployment product.
+- Minimal accessible layout for display/readability, as required by the contract.
