@@ -1,0 +1,29 @@
+{
+  "name": "timezone-explorer",
+  "version": "1.0.0",
+  "description": "Timezone explorer showing five labelled live clocks (UTC, Pacific/Auckland, America/New_York, Asia/Kolkata, Asia/Kathmandu) from one instant.",
+  "main": "src/main.tsx",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest",
+    "build": "vite build",
+    "test:e2e": "playwright test --config tests/playwright.config.ts"
+  },
+  "author": "Application author",
+  "license": "MIT",
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "vite": "8.3.1",
+    "vitest": "5.0.2",
+    "@playwright/test": "1.63.0",
+    "typescript": "7.0.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/node": "24.0.0"
+  }
+}
